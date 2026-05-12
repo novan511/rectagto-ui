@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rectagto UI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="panel">
+        <div class="banner-wrapper">
+            <img src="Banner.png" alt="Banner">
+        </div>
+
+        <!-- Header -->
+        <header class="panel-header">
+            <div class="title-group">
+                <h1>Rectagto 0.4.0</h1>
+                <p>Advanced Design Tools</p>
+            </div>
+
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="switchTab('builder')">Builder</button>
+                <button class="tab-btn" onclick="switchTab('settings')">Settings</button>
+            </nav>
+        </header>
+
+        <!-- Builder Content -->
+        <main id="builder" class="panel-content active">
+            <div class="action-row">
+                <button class="btn-primary">
+                    <i data-lucide="book-open" style="width: 14px;"></i>
+                    Read Selection
+                </button>
+                <button class="btn-icon">
+                    <i data-lucide="rotate-ccw" style="width: 14px;"></i>
+                </button>
+            </div>
+
+            <div class="toggle-group">
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                    Live Mode
+                </div>
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                    Bind Selection
+                </div>
+            </div>
+
+            <!-- Bounds Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <i data-lucide="maximize" style="width: 14px;"></i>
+                        Bounds
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <div class="section-content">
+                    <div class="sub-label">Clear Space</div>
+                    <div class="input-row">
+                        <i data-lucide="move-horizontal" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+                    <div class="input-row">
+                        <i data-lucide="move-vertical" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+
+                    <div class="color-row">
+                        <span class="color-label">Fill Color</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <span class="color-label">Stroke Color</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-row" style="margin-top: 10px;">
+                        <i data-lucide="square" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+
+                    <div class="shape-guide-container">
+                    <div class="sub-label">Shape Guide</div>
+                    <div class="shape-guide-row">
+                        <div class="shape-btns">
+                            <button class="btn-primary mini">
+                                <i data-lucide="upload" style="width: 12px;"></i>
+                                Guide
+                            </button>
+                            <button class="btn-primary mini">
+                                <i data-lucide="trash-2" style="width: 12px;"></i>
+                                Delete
+                            </button>
+                        </div>
+                        <div class="shape-preview"></div>
+                    </div>
+                </div>
+                </div>
+            </section>
+
+            <!-- Edges Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <i data-lucide="layout" style="width: 14px;"></i>
+                        Edges
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <div class="section-content">
+                    <div class="pill-toggle-row">
+                        <div class="pill-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            Path
+                        </div>
+                        <div class="pill-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            Arc
+                        </div>
+                        <div class="pill-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            Box
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <i data-lucide="square" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+
+                    <div class="color-row">
+                        <span class="color-label">Stroke Color</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Handles Overlay Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <i data-lucide="crosshair" style="width: 14px;"></i>
+                        Handles Overlay
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <div class="section-content">
+                    <div class="pill-toggle-row">
+                        <div class="pill-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            Handle
+                        </div>
+                        <div class="pill-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            Node
+                        </div>
+                        <div class="pill-toggle">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            Line
+                        </div>
+                    </div>
+
+                    <div class="sub-label">Size</div>
+                    <div class="input-row">
+                        <i data-lucide="square" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+                    <div class="input-row">
+                        <i data-lucide="stretch-horizontal" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+                    <div class="input-row">
+                        <i data-lucide="grid-2x2" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+                    <div class="input-row">
+                        <i data-lucide="move" style="width: 12px; color: var(--text-secondary);"></i>
+                        <input type="range" min="0" max="50" value="12">
+                        <span class="val-box">12</span>
+                    </div>
+
+                    <div class="sub-label" style="margin-top: 10px;">Color</div>
+                    <div class="color-row">
+                        <span class="color-label">Line Stroke</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <span class="color-label">Handle Stroke</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <span class="color-label">Handle Fill</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <span class="color-label">Node Stroke</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <span class="color-label">Node Fill</span>
+                        <div class="color-input-wrapper">
+                            <span class="color-code">#000000</span>
+                            <div class="color-preview" style="background: #007bff;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings Content -->
+        <main id="settings" class="panel-content">
+            <div class="segmented-control">
+                <button class="segment-btn active" onclick="switchSettingSubTab('general')">General</button>
+                <button class="segment-btn" onclick="switchSettingSubTab('addon')">Addon</button>
+            </div>
+
+            <!-- General View -->
+            <div id="settings-general">
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="checkbox">
+                        <span class="custom-check"></span>
+                        Runtime Panel
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" checked>
+                        <span class="custom-check"></span>
+                        Status Panel
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox">
+                        <span class="custom-check"></span>
+                        Preview Panel
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox">
+                        <span class="custom-check"></span>
+                        Debug Panel
+                    </label>
+                </div>
+                <button class="btn-primary" style="width: 100%; background: #00a86b; margin-top: 12px;">
+                    <i data-lucide="brush" style="width: 14px;"></i>
+                    Clear Cache
+                </button>
+            </div>
+
+            <!-- Addon View -->
+            <div id="settings-addon" style="display: none;">
+                <button class="btn-primary" style="width: 100%; background: #00a86b; margin-bottom: 12px;">
+                    <i data-lucide="refresh-cw" style="width: 14px;"></i>
+                    Reload Addon
+                </button>
+
+                <div class="setting-toggle-item">
+                    <div class="toggle-header">
+                        <span>Guide Record</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="toggle-desc">Record a selected shape and reuse it as the Bounds guide margin.</p>
+                </div>
+
+                <div class="setting-toggle-item">
+                    <div class="toggle-header">
+                        <span>Handles Overlay</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="toggle-desc">Enable Handles section in Builder.</p>
+                </div>
+
+                <div class="setting-toggle-item">
+                    <div class="toggle-header">
+                        <span>Smart Cache</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="toggle-desc">Performance optimization.</p>
+                </div>
+            </div>
+
+            <div class="status-card" style="margin-top: 20px;">
+                <p class="status-label">Status</p>
+                <p class="status-value">Active until 6/9/2026</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            header.classList.toggle('collapsed');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+            } else {
+                content.style.display = 'none';
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase() === tabId) btn.classList.add('active');
+            });
+            document.querySelectorAll('.panel-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function switchSettingSubTab(subTabId) {
+            const container = document.getElementById('settings');
+            container.querySelectorAll('.segment-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase() === subTabId) btn.classList.add('active');
+            });
+            document.getElementById('settings-general').style.display = subTabId === 'general' ? 'block' : 'none';
+            document.getElementById('settings-addon').style.display = subTabId === 'addon' ? 'block' : 'none';
+        }
+    </script>
+</body>
+
+</html>
